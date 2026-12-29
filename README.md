@@ -18,4 +18,10 @@ Install `websockets>=14` and set GLOOM_DATASETS_KEY for a plan with real-time ac
 
 Add `--repair` to request REST bars after a gap. This spends credits. The client checks regular, extended and overnight sessions and replaces only completed minutes. It reports empty or partial results and stops automatic repair for gaps over a day. Missing minutes can mean there were no qualifying trades. Store by symbol, UTC time and session since repairs may arrive out of order.
 
+## Stay connected with two streams
+
+With the same `websockets`, key and Python 3.11+, replace `SYMBOLS`, `CHAINS` and `use` at the top of [two_streams.py](two_streams.py), then run `python two_streams.py`. It opens two streams with the same subscriptions and merges their quotes, option chains and one-minute bars, so one keeps delivering when the other drops without warning. It prints gap notices and does not repair them.
+
+A pair takes two places in your limits for each symbol and chain. It does not protect against a fault that hits both streams at once, such as a change of network route.
+
 [WebSocket protocol and limits](https://gloom.sh/datasets/docs/streaming) · [Publisher licences](https://gloom.sh/datasets/publishers?utm_source=github&utm_medium=examples)
